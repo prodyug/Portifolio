@@ -349,6 +349,30 @@ button { font: inherit; color: inherit; border: none; background: none; cursor: 
   95% { opacity: 0.85; clip-path: inset(22% 0 50% 0); transform: translate(-4px, 1px); }
 }
 
+@keyframes glitch-font-mobile {
+  0%, 84%, 100% { transform: translate3d(0, 0, 0); }
+  86% { transform: translate3d(-2px, 1px, 0); }
+  89% { transform: translate3d(2px, -1px, 0); }
+  92% { transform: translate3d(-1px, 0, 0); }
+  95% { transform: translate3d(1px, 1px, 0); }
+}
+
+@keyframes glitch-mobile-slice-a {
+  0%, 84%, 100% { opacity: 0; transform: translate3d(0, 0, 0); }
+  86% { opacity: 0.95; transform: translate3d(-3px, -1px, 0); }
+  89% { opacity: 0.95; transform: translate3d(3px, 1px, 0); }
+  92% { opacity: 0.9; transform: translate3d(-2px, 0, 0); }
+  95% { opacity: 0.85; transform: translate3d(2px, -1px, 0); }
+}
+
+@keyframes glitch-mobile-slice-b {
+  0%, 84%, 100% { opacity: 0; transform: translate3d(0, 0, 0); }
+  86% { opacity: 0.95; transform: translate3d(3px, 1px, 0); }
+  89% { opacity: 0.95; transform: translate3d(-3px, -1px, 0); }
+  92% { opacity: 0.9; transform: translate3d(2px, -1px, 0); }
+  95% { opacity: 0.85; transform: translate3d(-2px, 1px, 0); }
+}
+
 .app-view.is-active .hero-row-1 {
   animation: word-clip-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -1572,6 +1596,18 @@ button { font: inherit; color: inherit; border: none; background: none; cursor: 
   .center-nav-links { gap: 12px; font-size: 12px; }
   .lang-col { flex-direction: row; gap: 4px; }
   .pill-white-btn { padding: 11px 24px; }
+  .glitch-word { animation-name: glitch-font-mobile; }
+  .glitch-word::before {
+    animation-name: glitch-mobile-slice-a;
+    clip-path: inset(16% 0 62% 0);
+  }
+  .glitch-word::after {
+    animation-name: glitch-mobile-slice-b;
+    clip-path: inset(62% 0 16% 0);
+  }
+  .glitch-word:hover { animation: glitch-font-mobile 0.55s steps(1, end) infinite; }
+  .glitch-word:hover::before { animation: glitch-mobile-slice-a 0.55s steps(1, end) infinite; }
+  .glitch-word:hover::after { animation: glitch-mobile-slice-b 0.55s steps(1, end) infinite; }
   .hero-row-2,
   #screen-orcamento .hero-row-2 {
     display: grid;
@@ -1581,7 +1617,7 @@ button { font: inherit; color: inherit; border: none; background: none; cursor: 
     gap: 16px;
   }
   .hero-row-2 .hero-goal-copy.is-typewriter {
-    height: 4.8em;
+    height: 4em;
     min-height: 0;
   }
   .skills-two-col,
