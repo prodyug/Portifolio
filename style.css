@@ -1572,6 +1572,17 @@ button { font: inherit; color: inherit; border: none; background: none; cursor: 
   .center-nav-links { gap: 12px; font-size: 12px; }
   .lang-col { flex-direction: row; gap: 4px; }
   .pill-white-btn { padding: 11px 24px; }
+  .hero-row-1 {
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+  .hero-row-1 > .hero-display-word {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: clamp(32px, 10vw, 40px);
+    white-space: nowrap;
+  }
+  .hero-row-1 > .pill-arrow-group { flex: 0 0 auto; }
   .hero-row-2,
   #screen-orcamento .hero-row-2 {
     display: flex;
