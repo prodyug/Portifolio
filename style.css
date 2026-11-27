@@ -1587,6 +1587,25 @@ button { font: inherit; color: inherit; border: none; background: none; cursor: 
     height: auto;
     min-height: 50px;
   }
+  .mono-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title title"
+      "meta action";
+    align-items: center;
+    gap: 8px 14px;
+    padding: 16px;
+  }
+  .mono-row-col1 { grid-area: meta; }
+  .mono-row-col2 {
+    grid-area: title;
+    text-align: left;
+    line-height: 1.35;
+  }
+  .mono-row-col4 {
+    grid-area: action;
+    white-space: nowrap;
+  }
   .skills-two-col,
   .skills-footer-split { grid-template-columns: 1fr; }
 }
