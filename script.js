@@ -24,7 +24,7 @@ if (menuButton && navigation) {
 }
 
 // Reveal elements when they enter the viewport
-const revealTargets = document.querySelectorAll('.home-intro,.featured-carousel,.section-kicker,.section-heading,.about-copy,.about-art,.skills-panel,.timeline-item,.project-filters,.project-card,.contact-main,.footer-bottom');
+const revealTargets = document.querySelectorAll('.hub-hero, .portal-card, .section-kicker, .section-heading, .combos-wrapper, .calculator-box, .step-card, .featured-carousel, .about-copy, .about-art, .skills-panel, .timeline-item, .project-filters, .project-card, .contact-main, .footer-bottom');
 if ('IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
@@ -32,10 +32,10 @@ if ('IntersectionObserver' in window) {
       entry.target.classList.add('visible');
       observer.unobserve(entry.target);
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1 });
   revealTargets.forEach((element, index) => {
     element.classList.add('reveal');
-    element.style.setProperty('--reveal-delay', `${(index % 4) * 70}ms`);
+    element.style.setProperty('--reveal-delay', `${(index % 4) * 60}ms`);
     revealObserver.observe(element);
   });
 } else {
@@ -44,7 +44,7 @@ if ('IntersectionObserver' in window) {
 
 // Highlight the current section in the navigation
 const navLinks = [...document.querySelectorAll('.topnav a')];
-const navSections = ['inicio', 'sobre', 'projetos', 'trajetoria', 'contato']
+const navSections = ['inicio', 'view-assistencia', 'como-funciona', 'view-portfolio', 'sobre', 'trajetoria', 'contato']
   .map((id) => document.getElementById(id)).filter(Boolean);
 if ('IntersectionObserver' in window) {
   const sectionObserver = new IntersectionObserver((entries) => {
@@ -52,7 +52,7 @@ if ('IntersectionObserver' in window) {
       if (!entry.isIntersecting) return;
       navLinks.forEach((link) => link.classList.toggle('is-active', link.hash === `#${entry.target.id}`));
     });
-  }, { rootMargin: '-30% 0px -60% 0px' });
+  }, { rootMargin: '-20% 0px -60% 0px' });
   navSections.forEach((section) => sectionObserver.observe(section));
 }
 
