@@ -265,9 +265,6 @@ function initMonoCarousel() {
   const centerLive = document.querySelector('#carousel-center-live');
   const centerInspect = document.querySelector('#carousel-center-inspect');
 
-  const btnPrev = document.querySelector('#carousel-btn-prev');
-  const btnNext = document.querySelector('#carousel-btn-next');
-
   const modal = document.querySelector('#lightbox-modal');
   const modalTitle = document.querySelector('#lightbox-title');
   const modalImg = document.querySelector('#lightbox-img');
@@ -279,6 +276,19 @@ function initMonoCarousel() {
   let currentIndex = 0;
   let galleryImages = [];
   let galleryIndex = 0;
+  const preloadedProjectImages = new Map();
+
+  function preloadProjectImage(index) {
+    const project = projects[index];
+    const imagePath = (project.images && project.images[0]) || project.image || '';
+    if (!imagePath || preloadedProjectImages.has(imagePath)) return;
+
+    const image = new Image();
+    image.decoding = 'async';
+    image.src = imagePath;
+    preloadedProjectImages.set(imagePath, image);
+    if (typeof image.decode === 'function') image.decode().catch(() => {});
+  }
 
   function updateLightbox() {
     if (!galleryImages.length) return;
@@ -389,6 +399,7 @@ function initMonoCarousel() {
       centerImg.src = thumb;
       centerImg.alt = `Tela do projeto ${curr.title}`;
     }
+    preloadProjectImage((currentIndex + 1) % projects.length);
     if (centerTitle) centerTitle.textContent = curr.title;
     if (centerDesc) centerDesc.textContent = curr.description;
     if (centerLive) {
@@ -410,8 +421,6 @@ function initMonoCarousel() {
     });
   }
 
-  if (btnPrev) btnPrev.addEventListener('click', () => renderSlide(currentIndex - 1, 'prev'));
-  if (btnNext) btnNext.addEventListener('click', () => renderSlide(currentIndex + 1, 'next'));
   if (sidePrev) sidePrev.addEventListener('click', () => renderSlide(currentIndex - 1, 'prev'));
   if (sideNext) sideNext.addEventListener('click', () => renderSlide(currentIndex + 1, 'next'));
   if (centerVisual) centerVisual.addEventListener('click', () => openLightbox(projects[currentIndex]));

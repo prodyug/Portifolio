@@ -122,13 +122,24 @@ button { font: inherit; color: inherit; border: none; background: none; cursor: 
   position: fixed;
   inset: 0;
   z-index: 600;
-  background: #070708;
-  display: grid;
-  place-items: center;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   pointer-events: none;
   transform: translateY(100%);
   border-top: 1px solid rgba(255, 255, 255, 0.25);
   border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.view-curtain-art {
+  display: block;
+  width: auto;
+  height: min(66vh, 720px);
+  max-width: min(80vw, 450px);
+  object-fit: contain;
 }
 
 .view-curtain-label {
@@ -634,27 +645,6 @@ button { font: inherit; color: inherit; border: none; background: none; cursor: 
 }
 .mini-ghost-pill:hover { background: var(--white-pure); color: var(--ink-dark); border-color: var(--white-pure); transform: translateY(-1px); }
 
-/* Arrows placed cleanly OUTSIDE side card text on the outer edges */
-.carousel-arrow-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 34px;
-  height: 46px;
-  border-radius: 12px;
-  background: #0d0d10;
-  border: 1px solid var(--line-strong);
-  color: var(--white-pure);
-  display: grid;
-  place-items: center;
-  z-index: 6;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
-  transition: background 0.2s, color 0.2s, transform 0.2s;
-}
-.carousel-arrow-btn:hover { background: var(--white-pure); color: var(--ink-dark); }
-.carousel-arrow-prev { left: -20px; }
-.carousel-arrow-next { right: -20px; }
-
 .carousel-dots-row {
   display: flex;
   align-items: center;
@@ -685,20 +675,20 @@ button { font: inherit; color: inherit; border: none; background: none; cursor: 
 }
 
 @keyframes slide-from-right {
-  from { opacity: 0.25; transform: translateX(28px) scale(0.98); }
-  to { opacity: 1; transform: translateX(0) scale(1); }
+  from { transform: translateX(12px) scale(0.99); }
+  to { transform: translateX(0) scale(1); }
 }
 @keyframes slide-from-left {
-  from { opacity: 0.25; transform: translateX(-28px) scale(0.98); }
-  to { opacity: 1; transform: translateX(0) scale(1); }
+  from { transform: translateX(-12px) scale(0.99); }
+  to { transform: translateX(0) scale(1); }
 }
 @keyframes slide-img-settle {
-  from { opacity: 0.5; transform: scale(1.08); }
-  to { opacity: 1; transform: scale(1); }
+  from { transform: scale(1.03); }
+  to { transform: scale(1); }
 }
 @keyframes slide-copy-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { transform: translateY(4px); }
+  to { transform: translateY(0); }
 }
 
 /* ==========================================================================
@@ -1548,8 +1538,6 @@ button { font: inherit; color: inherit; border: none; background: none; cursor: 
 @media (max-width: 960px) {
   .carousel-stage-wrap { grid-template-columns: 1fr; }
   .carousel-side-card { display: none; }
-  .carousel-arrow-prev { left: 10px; }
-  .carousel-arrow-next { right: 10px; }
   .carousel-center-card { grid-template-columns: 1fr; }
   .carousel-center-visual { aspect-ratio: 16 / 9; }
   .choice-cards-duo,
